@@ -24,6 +24,7 @@ Arti tiap `data-` ada di komentar `index.html`. Tanpa `data-bentuk`, bendanya je
 | `index.html` | Daftar situs. Link biasa, jadi tetap jalan tanpa WebGL atau JavaScript |
 | `bentuk.js` | Gambar huruf dan benda |
 | `hub.js` | Fisika balok, warna, tata letak, sentuhan |
+| `suara.js` | Efek suara, dibikin dari kode |
 | `style.css` | Tulisan dan warna awal |
 | `vendor/three.js` | three.js r188, cuma bagian yang dipakai |
 

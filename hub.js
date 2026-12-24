@@ -7,6 +7,7 @@ import {
   InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, PerspectiveCamera, PlaneGeometry, Scene, Vector2, Vector3, WebGLRenderer,
 } from "./vendor/three.js";
 import { BENTUK, cetakHuruf } from "./bentuk.js";
+import { buatSuara } from "./suara.js";
 
 const akar = document.documentElement;
 const kanvas = document.querySelector("#panggung");
@@ -162,7 +163,7 @@ const NOL = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, px: 0, py: 0, pz: 0 };
 class Huruf {
   constructor(a, i) {
     const { huruf, bentuk, dunia, tinta, sampul } = a.dataset;
-    Object.assign(this, { a, i, dunia, tinta, sampul, teks: a.querySelector(".nama") });
+    Object.assign(this, { a, i, bentuk, dunia, tinta, sampul, teks: a.querySelector(".nama") });
     this.nama = this.teks.textContent;
     this.ket = a.querySelector(".ket").textContent;
     const cetakan = cetakHuruf(huruf);
@@ -442,8 +443,9 @@ function tulis({ nama, ket, tinta, dunia }) {
   warnaBrowser.content = dunia;
 }
 
-function sentuh(i) {
+function sentuh(i, bunyi = true) {
   if (i === aktif || pergi) return;
+  if (bunyi) bunyikan((s) => (i < 0 ? s.bubar() : s.susun(i, H[i].bentuk)));
   const asal = H[aktif] || H[i];
   if (aktif >= 0) { H[aktif].ubah(JADI_HURUF); H[aktif].a.classList.remove("nyala"); }
   aktif = i;
@@ -466,6 +468,7 @@ function berangkat(i) {
   pergi = true;
   setTimeout(() => {
     akar.classList.add("berangkat");
+    bunyikan((s) => s.hempas());
     for (const h of H) { // yang masih nunggu giliran jatuh di atas layar ga usah nongol lagi
       for (let n = 0; n < h.N; n++) if (h.mode[n] === JATUH && h.y + h.pos[n * 3 + 1] > ruang.h / 2) { h.mode[n] = LEPAS; h.skala[n] = 0; }
     }
@@ -573,7 +576,7 @@ function maju(dt) {
   jam += dt;
   if (!pergi && !jeda && !tenang && jam > pamer) {
     pamerKe = pamerKe + 1 >= H.length ? -1 : pamerKe + 1;
-    sentuh(pamerKe);
+    sentuh(pamerKe, false);
     pamer = jam + (pamerKe < 0 ? 3 : 3.8);
   }
   const f = susul(6, dt), t = jam * 0.35;
@@ -640,7 +643,7 @@ akar.addEventListener("pointerleave", tinggalkan);
 addEventListener("pointercancel", tinggalkan);
 
 // Kursor yang lewat kenceng nyenggol baloknya.
-const sapuan = { x: 0, y: 0, t: 0 };
+const sapuan = { x: 0, y: 0, t: 0, bunyi: 0 };
 function sapu(px, py) {
   const kini = performance.now(), dt = Math.max(8, kini - sapuan.t) / 1000;
   const x = (px - innerWidth / 2) / ruang.s, y = (innerHeight / 2 - py) / ruang.s;
@@ -651,6 +654,10 @@ function sapu(px, py) {
   for (const h of H) {
     const dx = h.x + h.geserX - x, dy = h.y + h.geserY - y;
     if (Math.abs(dx) > 16 || Math.abs(dy) > 18) continue;
+    if (kini - sapuan.bunyi > 70 && Math.abs(dx) < h.lebar / 2 && Math.abs(dy) < 12) {
+      sapuan.bunyi = kini;
+      bunyikan((s) => s.senggol(v / 230));
+    }
     h.bangun = Math.max(h.bangun, jam + 2.5);
     for (let n = 0, a = 0; n < h.N; n++, a += 3) {
       const d = (dx + h.pos[a]) ** 2 + (dy + h.pos[a + 1]) ** 2;
@@ -683,6 +690,30 @@ H.forEach((h, i) => {
   });
 });
 
+// ---------- Suara ----------
+// Browser baru ngebolehin suara setelah ada klik atau ketikan, jadi nyalanya nunggu itu.
+let audio, suara, bisu = false;
+try { bisu = localStorage.getItem("bisu") === "1"; } catch { /* penyimpanan diblokir, ga apa-apa */ }
+const tombolSuara = document.querySelector(".suara");
+
+function bunyikan(f) { if (suara && !bisu) f(suara); }
+function nyalakanSuara() {
+  if (bisu || !window.AudioContext) return;
+  if (!audio) { audio = new AudioContext(); suara = buatSuara(audio); }
+  if (audio.state !== "running") audio.resume().catch(() => {});
+  tombolSuara.setAttribute("aria-pressed", "true");
+}
+for (const e of ["click", "pointerup", "keydown"]) {
+  addEventListener(e, (x) => { if (!tombolSuara.contains(x.target)) nyalakanSuara(); }, { capture: true, passive: true });
+}
+tombolSuara.addEventListener("click", () => {
+  bisu = tombolSuara.getAttribute("aria-pressed") === "true";
+  if (bisu) tombolSuara.setAttribute("aria-pressed", "false");
+  else { nyalakanSuara(); bunyikan((s) => s.susun(0)); }
+  try { localStorage.setItem("bisu", bisu ? "1" : "0"); } catch { /* sama */ }
+});
+
+document.querySelector(".tombol").hidden = false;
 tombolJeda.hidden = tenang;
 tombolJeda.addEventListener("click", () => {
   jeda = !jeda;

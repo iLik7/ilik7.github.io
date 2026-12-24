@@ -58,7 +58,7 @@ h1, .judul {
 
 .papan { display: none; }
 .siap .papan { display: grid; }
-.d3 .judul, .d3 h1 { padding-right: 40px; }
+.d3 .judul, .d3 h1 { padding-right: 80px; }
 .papan > * { grid-area: 1 / 1; }
 .papan .judul, .papan p { overflow: hidden; }
 .papan .judul { padding-block: .06em .12em; margin-block: -.06em -.12em; }
@@ -81,11 +81,11 @@ h1, .judul {
 .d3 .huruf .nyala .nama { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .d3 .huruf .ket { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.jeda {
-  position: absolute; top: calc(var(--tepi) - 8px); right: calc(var(--tepi) - 14px); width: 44px; height: 44px; padding: 0;
-  display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer;
-}
-.jeda[hidden] { display: none; }
+.tombol { position: absolute; top: calc(var(--tepi) - 8px); right: calc(var(--tepi) - 14px); display: flex; }
+.tombol[hidden] { display: none; }
+.tombol button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; }
+.suara[aria-pressed="false"] .on, .suara[aria-pressed="true"] .off { display: none; }
+.tombol .jeda[hidden] { display: none; }
 .jeda::before { content: ""; width: 15px; height: 17px; background: linear-gradient(90deg, currentColor 5px, transparent 5px 10px, currentColor 10px); }
 .jeda[aria-pressed="true"]::before { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
@@ -93,13 +93,14 @@ h1, .judul {
 @media (max-height: 520px) and (orientation: landscape) {
   .d3 .judul, .d3 h1 { font-size: 1.4rem; padding-right: 0; white-space: nowrap; }
   .d3 .kepala p { margin-top: 0; font-size: .9375rem; }
-  .d3 .papan > * { display: flex; align-items: baseline; gap: 14px; padding-right: 48px; }
+  .d3 .huruf .nama { font-size: .75rem; }
+  .d3 .papan > * { display: flex; align-items: baseline; gap: 14px; padding-right: 92px; }
   .d3 .papan p { flex: 1; min-width: 0; max-width: none; }
   .d3 .papan p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
-.d3 .papan, .d3 .nama, .jeda { transition: opacity .25s; }
-.berangkat .papan, .berangkat .nama, .berangkat .jeda { opacity: 0; }
+.d3 .papan, .d3 .nama, .tombol { transition: opacity .25s; }
+.berangkat .papan, .berangkat .nama, .berangkat .tombol { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
