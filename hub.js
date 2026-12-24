@@ -15,8 +15,8 @@ const tombolJeda = document.querySelector(".jeda");
 const warnaBrowser = document.querySelector('meta[name="theme-color"]');
 const gaya = getComputedStyle(akar);
 const AWAL = {
-  nama: document.querySelector("h1").lastChild.textContent,
-  ket: document.querySelector(".kepala p").textContent,
+  nama: document.querySelector("h1").textContent,
+  ket: "",
   dunia: gaya.getPropertyValue("--dunia").trim(),
   tinta: gaya.getPropertyValue("--tinta").trim(),
 };
@@ -429,6 +429,7 @@ function tulis({ nama, ket, tinta, dunia }) {
   const baru = document.createElement("div");
   if (!papan.children.length) baru.className = "diam"; // pertama kali: gantiin judul asli tanpa gerak
   for (const [jenis, kelas, isi] of [["div", "judul", nama], ["p", "", ket]]) {
+    if (!isi) continue;
     const luar = document.createElement(jenis), dalam = document.createElement("span");
     luar.className = kelas;
     dalam.textContent = isi;

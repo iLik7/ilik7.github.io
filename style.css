@@ -31,7 +31,6 @@ body { margin: 0; }
 h1, p { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 12px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .kepala { padding: var(--tepi) var(--tepi) 0; }
 h1, .judul {
@@ -55,7 +54,7 @@ h1, .judul {
 .d3 body { position: fixed; inset: 0; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; }
 .d3 #panggung { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .d3 .kepala { position: absolute; inset: 0 0 auto; pointer-events: none; }
-.siap .kepala > h1, .siap .kepala > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.siap .kepala > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .papan { display: none; }
 .siap .papan { display: grid; }

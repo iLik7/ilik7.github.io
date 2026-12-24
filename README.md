@@ -1,21 +1,19 @@
-# ilik7.github.io
+# iLik Hub
 
-Halaman depan semua situs iLik7. Namanya lima huruf, situsnya lima, jadi tiap huruf itu satu pintu. Hurufnya dari balok 3D: disentuh, baloknya nyusun ulang jadi benda; diklik, langsung masuk ke situsnya.
+Halaman depan ilik7.github.io, isinya link ke semua situs iLik7. Dibuat pakai three.js.
 
 **Live:** https://ilik7.github.io/
 
 ## Nambah situs
 
-1. Di `index.html`, tambah satu `<a>` di dalam `<nav class="huruf">`:
+Di `index.html`, tambah satu `<a>` di dalam `<nav class="huruf">`:
 
-   ```html
-   <a href="https://ilik7.github.io/nama-repo/" data-huruf="!" data-dunia="#FF9ECF" data-tinta="#3A0520" data-sampul="#FFFFFF">
-     <span class="nama">Nama Situs</span>
-     <span class="ket">Satu kalimat soal isinya.</span>
-   </a>
-   ```
-
-2. Ganti "Lima huruf, lima situs" di `<h1>` sama di bagian `<head>`.
+```html
+<a href="https://ilik7.github.io/nama-repo/" data-huruf="!" data-dunia="#FF9ECF" data-tinta="#3A0520" data-sampul="#FFFFFF">
+  <span class="nama">Nama Situs</span>
+  <span class="ket">Keterangan singkat.</span>
+</a>
+```
 
 Arti tiap `data-` ada di komentar `index.html`. Tanpa `data-bentuk`, bendanya jendela browser. Huruf yang udah digambar: `i`, `l`, `k`, `7`, `!`. Huruf atau benda baru digambar di `bentuk.js`, satu karakter = satu balok.
 
